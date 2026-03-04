@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="icon">🎟️</div>
+      <h2>Creare cont</h2>
+      <p>Cont client pentru achiziția de bilete</p>
+    </div>
+
+    <form method="post" action="/register" class="auth-form">
+      <div class="auth-group">
+        <label>Prenume</label>
+        <input name="first_name" required>
+      </div>
+
+      <div class="auth-group">
+        <label>Nume</label>
+        <input name="last_name" required>
+      </div>
+
+      <div class="auth-group">
+        <label>Email</label>
+        <input name="email" type="email" required>
+      </div>
+
+      <div class="auth-group">
+        <label>Telefon</label>
+        <input name="phone" placeholder="opțional">
+      </div>
+
+      <div class="auth-group">
+        <label>Parola</label>
+        <input name="password" type="password" required>
+      </div>
+
+      <button type="submit">Inregistreaza-te</button>
+    </form>
+
+    <div class="auth-footer">
+      Ai deja cont? <a href="/">Inapoi la login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

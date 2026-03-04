@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Artist{% endblock %}
+
+{% block content %}
+<h1>Artist spectacole</h1>
+
+<div class="shows-grid">
+
+    <div class="card">
+        <h3>Adaugă artist</h3>
+
+        <form onsubmit="addArtist(event)">
+            <input id="add_name" placeholder="Nume artist">
+            <input id="add_stage_name" placeholder="Nume de scena">
+            <textarea id="add_bio" placeholder="Biografie"></textarea>
+            <input id="add_email" placeholder="Email">
+            <input id="add_phone" placeholder="Telefon">
+
+            <button id="addArtistBtn" class="btn primary">+ Adauga</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Modifică artist</h3>
+
+        <form onsubmit="updateArtist(event)">
+            
+            <input id="edit_artist_id" type="number" placeholder="Artist ID">
+
+            <input id="edit_name" placeholder="Nume artist">
+            <input id="edit_stage_name" placeholder="Nume de scena">
+            <textarea id="edit_bio" placeholder="Biografie"></textarea>
+            <input id="edit_email" placeholder="Email">
+            <input id="edit_phone" placeholder="Telefon">
+
+            <button id="updateArtistBtn" class="btn warning">✏️ Modifica</button>
+        </form>
+    </div>
+
+    <div class="card danger">
+        <h3>Sterge artist</h3>
+
+        <input id="delete_name" placeholder="Numele exact al artistului">
+
+        <button id="deleteArtistBtn" class="btn danger">Sterge</button>
+    </div>
+
+</div>
+
+<hr>
+
+ <div class="card">
+        <h2>📋 Lista Artisti</h2>
+
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Nume</th>
+                    <th>Nume de scena</th>
+                    <th>Gen</th>
+                    <th>Biografie</th>
+                    <th>Email</th>
+                    <th>Telefon</th>
+                </tr>
+            </thead>
+            <tbody id="artistsTableBody">
+            </tbody>
+        </table>
+</div>
+
+<script src="/static/js/artist.js"></script>
+{% endblock %}

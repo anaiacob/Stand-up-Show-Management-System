@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Cart{% endblock %}
+
+{% block content %}
+    <h1>Cosul meu</h1>
+
+    <table class="styled-table">
+        <thead>
+            <tr>
+                <th>Spectacol</th>
+                <th>Cantitate</th>
+                <th>Pret</th>
+            </tr>
+        </thead>
+        <tbody id="cartTable"></tbody>
+    </table>
+
+    <h3 id="total"></h3>
+
+    <button class="btn success" onclick="checkout()">Finalizeaza comanda</button>
+    <script src="/static/js/cart.js" defer></script>
+{% endblock %}

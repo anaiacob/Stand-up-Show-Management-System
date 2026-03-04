@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Orders</h2>
+
+<div class="card">
+    <h3>Creeaza comanda</h3>
+    <input id="cid" placeholder="Customer ID">
+    <input id="amount" placeholder="Amount">
+    <button onclick="createOrder()"></button>
+</div>
+
+<div class="card">
+    <h3>Actiuni</h3>
+    <input id="oid" placeholder="Order ID">
+    <button onclick="updateOrder()">Schimba</button>
+    <button class="danger" onclick="deleteOrder()"></button>
+</div>
+
+<pre id="out"></pre>
+{% endblock %}

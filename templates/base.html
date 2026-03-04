@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}App{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+
+<nav>
+    <span class="logo">EventApp</span>
+
+    <a href="/dashboard">Dashboard</a>
+
+    {% if user.role == "CLIENT" %}
+        <a href="/customer_dashboard">Customer Dashboard</a>
+        <a href="/cart">Cart</a>
+        <a href="/reviews">Reviews</a>
+        <a href="/contact">Contact</a>
+    {% endif %}
+
+    {% if user.role in ["STAFF", "ADMIN"] %}
+        <a href="/shows">Shows</a>
+        <a href="/artist">Artists</a>
+    {% endif %}
+
+    {% if user.role == "ADMIN" %}
+        <a href="/analytics">Analytics</a>
+    {% endif %}
+
+    <a href="/logout" class="logout">Logout</a>
+</nav>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

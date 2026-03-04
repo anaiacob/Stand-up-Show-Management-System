@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Reviews</h2>
+
+<div class="card">
+    <input id="sid" placeholder="Show ID">
+    <input id="rating" placeholder="Rating">
+    <button onclick="addReview()"></button>
+</div>
+
+<pre id="out"></pre>
+{% endblock %}

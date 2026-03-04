@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Bine ai venit</h1>
+
+{% if user.role == "CLIENT" %}
+<div class="grid">
+    <div class="card">Creeaza comenzi</div>
+    <div class="card">Lasa review-uri</div>
+</div>
+{% endif %}
+
+{% if user.role == "STAFF" %}
+<div class="grid">
+    <div class="card">Gestioneaza spectacole</div>
+</div>
+{% endif %}
+
+{% if user.role == "ADMIN" %}
+<div class="grid">
+    <div class="card">Analytics & rapoarte</div>
+    <div class="card">Administrare sistem</div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Customer Dashboard{% endblock %}
+
+{% block content %}
+<h1>Spectacole disponibile</h1>
+
+<input
+    type="text"
+    id="searchInput"
+    placeholder="Cauta spectacol dupa titlu..."
+    class="search-input"
+>
+
+<div id="showsGrid" class="card-grid"></div>
+<script src="/static/js/customer_shows.js" defer></script>
+{% endblock %}
+

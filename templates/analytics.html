@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+
+{% block content %}
+<h1>Analytics – Admin Panel</h1>
+<div class="analytics-params">
+
+        <div class="param">
+            <label for="showIdInput">Show ID</label>
+            <input type="number" id="showIdInput" placeholder="ex: 1">
+        </div>
+
+        <div class="param">
+            <label for="yearInput">An</label>
+            <input type="number" id="yearInput" value="2024" min="2000">
+        </div>
+
+        <div class="param">
+            <label for="sinceDateInput">Data inactivitate</label>
+            <input type="date" id="sinceDateInput" value="2024-01-01">
+        </div>
+
+        <div class="param">
+            <label for="minShowsInput">Nr. minim spectacole</label>
+            <input type="number" id="minShowsInput" value="2" min="1">
+        </div>
+
+</div>
+
+<div class="analytics-grid">
+    <button onclick="runQuery('orders-customers')">Orders + Customers</button>
+    <button onclick="runQuery('orders-promotions')">Orders + Promotions</button>
+    <button onclick="runQuery('tickets-shows')">Tickets + Shows</button>
+    <button onclick="runQuery('shows-venues')">Shows + Venues</button>
+    <button onclick="runQuery('reviews-customers')">Reviews + Customers</button>
+
+    <button onclick="runQuery('shows-staff')">Shows + Staff</button>
+    <button onclick="runQuery('staff-venues')">Staff + Venues</button>
+    <button onclick="runQuery('shows-artists')">Shows + Artists</button>
+    <button onclick="runQuery('artists-genres')">Artists + Genres</button>
+    <button onclick="runQuery('customers-orders')">Customers + Orders</button>
+
+    <button onclick="runQuery('shows-tickets')">Ticket count / show</button>
+    <button onclick="runQuery('venues-seats')">Venues + Seats</button>
+    <button onclick="runQuery('above-avg-sales')">Above avg sales</button>
+    <button onclick="runQuery('top-customers')">Top Customers</button>
+    <button onclick="runQuery('sold-out')">Sold-out shows</button>
+
+    <button onclick="runQuery('inactive-customers')">Inactive Customers</button>
+    <button onclick="runQuery('artists-min-shows')">Artists min shows</button>
+    <button onclick="runQuery('most-used-venues')">Most used venues</button>
+    <button onclick="runQuery('avg-rating')">Avg rating / show</button>
+    <button onclick="runQuery('revenue')">Revenue / show</button>
+</div>
+
+
+
+<div id="table-container"></div>
+{% endblock %}

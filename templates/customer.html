@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+
+{% block content %}
+<h2>Customers</h2>
+
+<h3>Create customer</h3>
+<form onsubmit="createCustomer();return false;">
+    <input id="fn" placeholder="First name">
+    <input id="ln" placeholder="Last name">
+    <input id="em" placeholder="Email">
+    <input id="ph" placeholder="Phone">
+    <button>Add</button>
+</form>
+
+<button onclick="loadSpent()">Raport: Total spent</button>
+<pre id="out"></pre>
+
+<script>
+function createCustomer(){
+    fetch("/api/customers?first_name="+fn.value+"&last_name="+ln.value+"&email="+em.value+"&phone="+ph.value,
+        {method:"POST"})
+        .then(r=>r.json()).then(d=>out.innerText=JSON.stringify(d,null,2))
+}
+function loadSpent(){
+    fetch("/api/customers/reports/total-spent")
+        .then(r=>r.json()).then(d=>out.innerText=JSON.stringify(d,null,2))
+}
+</script>
+{% endblock %}

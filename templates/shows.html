@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Shows{% endblock %}
+
+{% block content %}
+<h1>Gestionare spectacole</h1>
+
+<div class="shows-grid">
+
+    <div class="card">
+        <h3>Adauga spectacol</h3>
+
+        <form onsubmit="addShow(event)">
+            <input id="add_title" placeholder="Titlu spectacol">
+            <input id="add_subtitle" placeholder="Subtitlu">
+
+            <input id="add_venue_id" type="number" placeholder="Venue ID">
+            <input id="add_date_time" type="datetime-local">
+            <input id="add_duration" type="number" placeholder="Durata (minute)">
+            <input id="add_capacity" type="number" placeholder="Capacitate">
+            <input id="add_status" placeholder="Status (Programat / Anulat)">
+            <input id="add_staff_id" type="number" placeholder="Staff ID">
+
+            <textarea id="add_policy" placeholder="Politică bilete"></textarea>
+
+            <input id="add_ticket_type" placeholder="Tip bilet (Standard / VIP)">
+            <input id="add_ticket_price" type="number" placeholder="Pret bilet (RON)">
+
+            <button id="addShowBtn" class="btn primary">+ Adaugă</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Modifica spectacol</h3>
+
+        <form onsubmit="updateShow(event)">
+            
+            <input id="edit_show_id" type="number" placeholder="Show ID">
+
+            <input id="edit_title" placeholder="Titlu nou">
+            <input id="edit_subtitle" placeholder="Subtitlu">
+            <input id="edit_date_time" type="datetime-local">
+            <input id="edit_duration" type="number" placeholder="Durata (minute)">
+            <input id="edit_capacity" type="number" placeholder="Capacitate">
+            <input id="edit_status" placeholder="Status">
+            <input id="edit_staff_id" type="number" placeholder="Staff ID">
+
+            <textarea id="edit_policy" placeholder="Politica bilete"></textarea>
+
+            <input id="edit_ticket_type" placeholder="Tip bilet">
+            <input id="edit_ticket_price" type="number" placeholder="Pret bilet (RON)">
+
+            <button id="updateShowBtn" class="btn warning">Modifică</button>
+        </form>
+    </div>
+
+    <div class="card danger">
+        <h3>Sterge spectacol</h3>
+
+        <input id="delete_title" placeholder="Titlul exact al spectacolului">
+
+        <button id="deleteShowBtn" class="btn danger">Sterge</button>
+    </div>
+
+</div>
+
+<hr>
+
+ <div class="card">
+        <h2>Lista spectacole</h2>
+
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Titlu</th>
+                    <th>Subtitlu</th>
+                    <th>Data & Ora</th>
+                    <th>Durata</th>
+                    <th>Status</th>
+                    <th>Tip bilet</th>
+                    <th>Pret (RON)</th>
+                </tr>
+            </thead>
+            <tbody id="showsTableBody">
+            </tbody>
+        </table>
+</div>
+
+<script src="/static/js/shows.js"></script>
+{% endblock %}

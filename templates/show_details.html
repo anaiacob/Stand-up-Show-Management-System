@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Show Details{% endblock %}
+
+{% block content %}
+    <h1 id="showTitle"></h1>
+    <p id="showInfo"></p>
+
+    <h3>Locuri disponibile</h3>
+    <div id="seatsGrid" class="seats-grid"></div>
+
+    <label>Număr bilete</label>
+    <input type="number" id="ticketQty" min="1" value="1">
+
+    <button class="btn primary" onclick="addToCart()">Adauga in cos</button>
+    <script src="/static/js/show_details.js" defer></script>
+{% endblock %}
